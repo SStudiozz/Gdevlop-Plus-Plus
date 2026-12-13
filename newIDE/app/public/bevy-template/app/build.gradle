@@ -1,0 +1,47 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.gdevelop.bevy'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "__PACKAGE_ID__"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "__VERSION_NAME__"
+        buildConfigField "String", "BACKENDS", '"vulkan,gl"'
+        buildConfigField "boolean", "FULLSCREEN", "__FULLSCREEN__"
+        ndk {
+            abiFilters __ABI_FILTERS__
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    // The native libraries are installed unpacked from the APK: safest for the
+    // memory page size of recent phones.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        prefab true
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+}

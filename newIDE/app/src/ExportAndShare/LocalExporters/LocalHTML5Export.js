@@ -1,0 +1,231 @@
+// @flow
+import { Trans, t } from '@lingui/macro';
+
+import React from 'react';
+import RaisedButton from '../../UI/RaisedButton';
+import { Column, Line } from '../../UI/Grid';
+import { findGDJS } from '../../GameEngineFinder/LocalGDJSFinder';
+import LocalFileSystem, { type UrlFileDescriptor } from './LocalFileSystem';
+import LocalFolderPicker from '../../UI/LocalFolderPicker';
+import assignIn from 'lodash/assignIn';
+import {
+  type ExportFlowProps,
+  type ExportPipeline,
+  type ExportPipelineContext,
+} from '../ExportPipeline.flow';
+import optionalRequire from '../../Utils/OptionalRequire';
+import {
+  ExplanationHeader,
+  DoneFooter,
+  ExportFlow,
+  WasmCoreExportOption,
+} from '../GenericExporters/HTML5Export';
+import { downloadUrlsToLocalFiles } from '../../Utils/LocalFileDownloader';
+import DismissableTutorialMessage from '../../Hints/DismissableTutorialMessage';
+import { applyWasmCoreOption } from '../WasmCoreExportOption';
+
+// It's important to use remote and not electron for folder actions,
+// otherwise they will be opened in the background.
+// See https://github.com/electron/electron/issues/4349#issuecomment-777475765
+const remote = optionalRequire('@electron/remote');
+const shell = remote ? remote.shell : null;
+const fs = optionalRequire('fs-extra');
+const path = optionalRequire('path');
+
+const gd: libGDevelop = global.gd;
+
+type ExportState = {
+  outputDir: string,
+  disableWasmCore: boolean,
+};
+
+/** Write the WASM core option in the index.html of an exported game. */
+const applyWasmCoreOptionToExportFolder = (
+  outputDir: string,
+  disableWasmCore: boolean
+): void => {
+  if (!fs || !path) return;
+  const indexHtmlPath = path.join(outputDir, 'index.html');
+  try {
+    if (!fs.existsSync(indexHtmlPath)) return;
+    const html = fs.readFileSync(indexHtmlPath, 'utf8');
+    const updatedHtml = applyWasmCoreOption(html, disableWasmCore);
+    if (updatedHtml !== html) fs.writeFileSync(indexHtmlPath, updatedHtml);
+  } catch (error) {
+    console.warn('Unable to write the WASM core option in index.html:', error);
+  }
+};
+
+type PreparedExporter = {|
+  exporter: gdjsExporter,
+  localFileSystem: LocalFileSystem,
+|};
+
+type ExportOutput = {|
+  urlFiles: Array<UrlFileDescriptor>,
+|};
+
+type ResourcesDownloadOutput = null;
+
+type CompressionOutput = null;
+
+const exportPipelineName = 'local-html5';
+
+export const localHTML5ExportPipeline: ExportPipeline<
+  ExportState,
+  PreparedExporter,
+  ExportOutput,
+  ResourcesDownloadOutput,
+  CompressionOutput
+> = {
+  name: exportPipelineName,
+
+  getInitialExportState: (project: gdProject) => ({
+    outputDir: project.getLastCompilationDirectory(),
+    disableWasmCore: false,
+  }),
+
+  canLaunchBuild: exportState => !!exportState.outputDir,
+
+  isNavigationDisabled: () => false,
+
+  renderTutorial: () => (
+    <DismissableTutorialMessage tutorialId="export-to-itch" />
+  ),
+
+  renderHeader: ({
+    project,
+    exportState,
+    updateExportState,
+    exportStep,
+    isExporting,
+  }) =>
+    exportStep !== 'done' ? (
+      <Column noMargin expand>
+        <Line>
+          <ExplanationHeader />
+        </Line>
+        <Line>
+          <LocalFolderPicker
+            type="export"
+            value={exportState.outputDir}
+            defaultPath={project.getLastCompilationDirectory()}
+            onChange={outputDir => {
+              updateExportState(state => ({ ...state, outputDir }));
+              project.setLastCompilationDirectory(outputDir);
+            }}
+            fullWidth
+          />
+        </Line>
+        <WasmCoreExportOption
+          disableWasmCore={exportState.disableWasmCore}
+          onChange={disableWasmCore =>
+            updateExportState(state => ({ ...state, disableWasmCore }))
+          }
+          disabled={isExporting}
+        />
+      </Column>
+    ) : null,
+
+  renderExportFlow: (props: ExportFlowProps) => (
+    <ExportFlow {...props} exportPipelineName={exportPipelineName} />
+  ),
+
+  prepareExporter: (
+    context: ExportPipelineContext<ExportState>
+  ): Promise<PreparedExporter> => {
+    return findGDJS().then(({ gdjsRoot }) => {
+      console.info('GDJS found in ', gdjsRoot);
+
+      // TODO: Memory leak? Check for other exporters too.
+      const localFileSystem = new LocalFileSystem({
+        downloadUrlsToLocalFiles: true,
+      });
+      const fileSystem = assignIn(
+        new gd.AbstractFileSystemJS(),
+        localFileSystem
+      );
+      const exporter = new gd.Exporter(fileSystem, gdjsRoot);
+
+      return {
+        exporter,
+        localFileSystem,
+      };
+    });
+  },
+
+  launchExport: async (
+    context: ExportPipelineContext<ExportState>,
+    { exporter, localFileSystem }: PreparedExporter,
+    fallbackAuthor: ?{ id: string, username: string }
+  ): Promise<ExportOutput> => {
+    const exportOptions = new gd.ExportOptions(
+      context.project,
+      context.exportState.outputDir
+    );
+    if (fallbackAuthor) {
+      exportOptions.setFallbackAuthor(
+        fallbackAuthor.id,
+        fallbackAuthor.username
+      );
+    }
+    const exportSucceeded = exporter.exportWholePixiProject(exportOptions);
+    exportOptions.delete();
+    exporter.delete();
+
+    if (!exportSucceeded) {
+      throw new Error(
+        context.i18n._(
+          t`Export failed. Check that the output folder is accessible and that you have the necessary permissions.`
+        )
+      );
+    }
+
+    applyWasmCoreOptionToExportFolder(
+      context.exportState.outputDir,
+      context.exportState.disableWasmCore
+    );
+
+    return {
+      urlFiles: localFileSystem.getAllUrlFilesIn(context.exportState.outputDir),
+    };
+  },
+
+  launchResourcesDownload: async (
+    context: ExportPipelineContext<ExportState>,
+    { urlFiles }: ExportOutput
+  ): Promise<ResourcesDownloadOutput> => {
+    await downloadUrlsToLocalFiles({
+      urlContainers: urlFiles,
+      onProgress: context.updateStepProgress,
+      throwIfAnyError: true,
+    });
+
+    return null;
+  },
+
+  launchCompression: (
+    context: ExportPipelineContext<ExportState>,
+    exportOutput: ResourcesDownloadOutput
+  ): Promise<CompressionOutput> => {
+    return Promise.resolve(null);
+  },
+
+  renderDoneFooter: ({ exportState }) => {
+    const openExportFolder = () => {
+      if (shell) shell.openPath(exportState.outputDir);
+    };
+
+    return (
+      <DoneFooter
+        renderGameButton={() => (
+          <RaisedButton
+            primary
+            onClick={() => openExportFolder()}
+            label={<Trans>Open the exported game folder</Trans>}
+          />
+        )}
+      />
+    );
+  },
+};

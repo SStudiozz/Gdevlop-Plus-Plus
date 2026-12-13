@@ -1,0 +1,84 @@
+name: Build Android APK
+
+# Builds the Android application of the modified GDevelop editor.
+#
+# The editor (newIDE/app) is built for the web, then packaged into an Android
+# application (android-app) and signed with a debug key so that the APK can be
+# installed directly on a device.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'newIDE/app/**'
+      - 'android-app/**'
+      - 'scripts/build-android-apk.sh'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build-android:
+    name: Build the Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.13.0'
+          cache: 'npm'
+          cache-dependency-path: newIDE/app/package-lock.json
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install the Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Install the editor dependencies
+        working-directory: newIDE/app
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the editor and the APK
+        env:
+          BUILD_TOOLS_VERSION: '34.0.0'
+          ANDROID_PLATFORM: 'android-34'
+        run: |
+          chmod +x scripts/build-android-apk.sh
+          scripts/build-android-apk.sh
+
+      - name: Verify the APK
+        run: |
+          APK=android-build/gdevelop-android-mod.apk
+          test -f "$APK"
+          unzip -t "$APK" > /dev/null
+          "$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK" | head -20
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK"
+
+      - name: Keep the build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            newIDE/app/build-output.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdevelop-android-mod-apk
+          path: android-build/gdevelop-android-mod.apk
+          retention-days: 30

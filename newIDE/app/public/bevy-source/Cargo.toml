@@ -1,0 +1,44 @@
+[package]
+name = "gdevelop_bevy"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "gdevelop_bevy"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["3d", "ui", "android-native-activity"] }
+# Reads scene.json, the scene the exporter writes.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Bevy 0.17+ leaves the OpenGL ES backend out of the build. This line turns it
+# back on, so the player can fall back to GL on phones with no Vulkan driver.
+[target.'cfg(target_os = "android")'.dependencies]
+bevy_render = { version = "0.20.1", features = ["gles"] }
+# Lets the Java activity pass the data folder and the backend list to Rust.
+jni = "0.21"
+# Audio backend that works on Android 5+ (API 16+). Bevy's built-in audio
+# (cpal) needs API 26, so this is used instead for older phones.
+oboe = "0.6.1"
+# Decodes the .ogg sounds of the game for the Oboe mixer.
+lewton = "0.10"
+
+[features]
+default = ["ogg"]
+ogg = []
+
+
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
+
+# This source project uses the normal winit and wgpu-hal from crates.io.
+# The prebuilt engine has a small patch for a Vulkan driver crash; if a phone
+# crashes on Vulkan with this build, use OpenGL: change BACKENDS in
+# app/build.gradle to '"gl"'.

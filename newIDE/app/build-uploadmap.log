@@ -1,0 +1,331 @@
+
+> gdevelop-ide@0.1.0 build
+> npm run import-resources && react-app-rewired build && node scripts/check-build-output.js
+
+
+> gdevelop-ide@0.1.0 import-resources
+> npm run make-version-metadata && npm run import-zipped-external-editors && npm run build-theme-resources && npm run make-service-worker && cd scripts && node import-libGD.js && node import-GDJS-Runtime.js && node import-monaco-editor.js && node import-zipped-external-libs.js
+
+
+> gdevelop-ide@0.1.0 make-version-metadata
+> cd scripts && node make-version-metadata.js
+
+✅ src/Version/VersionMetadata.js properly generated.
+
+> gdevelop-ide@0.1.0 import-zipped-external-editors
+> cd scripts && node import-zipped-editor.js piskel 5.5.228 b161dc74582e428a6d210cd1b74f052ca4aab301d0d522e0be87bdb4962d0fb7 && node import-zipped-editor.js jfxr 5.0.0-beta55 8ac12b557c2ddba958c6f0d3e0c5df8cf3369a65262dcb90cf5c8a7a7d20bdf6 && node import-zipped-editor.js yarn 5.0.134 ba8558cad00ec9b18cf3c6fd8647f8c1478ca67c894bca94a152a3740af209cc
+
+✅ piskel-editor already existing in public/external/piskel folder and up-to-date - skipping download
+✅ jfxr-editor already existing in public/external/jfxr folder and up-to-date - skipping download
+✅ yarn-editor already existing in public/external/yarn folder and up-to-date - skipping download
+
+> gdevelop-ide@0.1.0 build-theme-resources
+> node scripts/build-theme-resources.js
+
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/DefaultDarkTheme/DefaultDarkThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/DefaultDarkTheme/DefaultDarkThemeVariables.json
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/DefaultLightTheme/DefaultLightThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/DefaultLightTheme/DefaultLightThemeVariables.json
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/BlueDarkTheme/BlueDarkThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/BlueDarkTheme/BlueDarkThemeVariables.json
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/NordTheme/NordThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/NordTheme/NordThemeVariables.json
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/SolarizedDarkTheme/SolarizedDarkThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/SolarizedDarkTheme/SolarizedDarkThemeVariables.json
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/OneDarkTheme/OneDarkThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/OneDarkTheme/OneDarkThemeVariables.json
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/RosePineTheme/RosePineThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/RosePineTheme/RosePineThemeVariables.json
+
+css
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/DeepBlueTheme/DeepBlueThemeVariables.css
+
+js
+✔︎  /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/scripts/../src/UI/Theme/DeepBlueTheme/DeepBlueThemeVariables.json
+
+> gdevelop-ide@0.1.0 make-service-worker
+> cd scripts && node make-service-worker.js
+
+⚠️ workbox warning: One of the glob patterns doesn't match any files. Please remove or fix the following: {
+  "globDirectory": "../public",
+  "globPattern": "static/css/*.css",
+  "globIgnores": [
+    "**/node_modules/**/*",
+    "**/service-worker.js"
+  ]
+}
+ℹ️ 0 files will be precached, totaling 0 MB.
+🌐 Downloading pre-built libGD.js from https://s3.amazonaws.com/gdevelop-gdevelop.js (be patient)...
+ℹ️ Trying to download libGD.js for HEAD.
+⚠️ Can't download libGD.js (undefined) (baseUrl=https://s3.amazonaws.com/gdevelop-gdevelop.js/master/commit/d07eff19daba8b94637342097313d02b8caab383), try again later.
+ℹ️ Trying to download libGD.js for HEAD~1.
+⚠️ Can't download libGD.js (undefined) (baseUrl=https://s3.amazonaws.com/gdevelop-gdevelop.js/master/commit/a5a48dbd72dd5420722eff3254e23dcddc022783), try again later.
+ℹ️ Trying to download libGD.js for HEAD~2.
+⚠️ Can't download libGD.js (undefined) (baseUrl=https://s3.amazonaws.com/gdevelop-gdevelop.js/master/commit/4bd817ff7c304aef87d7c06cb42127e4377c852a), try again later.
+ℹ️ Trying to download libGD.js for HEAD~3.
+⚠️ Can't download libGD.js (undefined) (baseUrl=https://s3.amazonaws.com/gdevelop-gdevelop.js/master/commit/2ac64fc2f5bcf2e0a3f2d8e1f4e80b36f811efe4), try again later.
+ℹ️ Trying to download libGD.js from master, latest build.
+✅ libGD.js downloaded and stored in public/libGD.js
+✅ Copied libGD.js to node_modules folder
+ℹ️ Cleaning destination first...
+ℹ️ Cleaning destination first...
+✅ GDJS built in 390ms
+✅ GDJS built in 358ms
+ℹ️ Copying GDJS and extensions runtime sources to /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/resources/GDJS, /workspace/chats/0879dd97ed98867a214c96ff/work/gdevelop/newIDE/app/node_modules/GDJS-for-web-app-only...
+✅ Runtime source files copy done (510 file(s) copied in 811ms).
+✅ Runtime source files copy done (510 file(s) copied in 821ms).
+✅ Sources of Monaco Editor properly copied in public folder
+✅ Extracted zip.js.zip to public/external/ folder
+✅ Extracted zlib-asm.zip to public/external/ folder
+(node:13080) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Creating an optimized production build...
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Compiled successfully.
+
+File sizes after gzip:
+
+  1.28 MB (+426 B)   build/static/js/2472.22322768.chunk.js
+  922.14 kB          build/static/js/8327.526d600a.chunk.js
+  416.91 kB          build/static/js/react-monaco-editor.0abeab4e.chunk.js
+  387.63 kB          build/static/js/locales-el_GR-messages.465449e4.chunk.js
+  370.58 kB          build/static/js/locales-ru_RU-messages.eae64805.chunk.js
+  370.32 kB          build/static/js/locales-uk_UA-messages.fa1a6473.chunk.js
+  360.33 kB          build/static/js/locales-sr_SP-messages.b077ab4d.chunk.js
+  358.36 kB          build/static/js/locales-hi_IN-messages.0ad93937.chunk.js
+  349.99 kB          build/static/js/locales-fa_IR-messages.29663794.chunk.js
+  342.12 kB          build/static/js/locales-th_TH-messages.28b4ac6b.chunk.js
+  338.31 kB          build/static/js/locales-si_LK-messages.e0f43f2e.chunk.js
+  336.31 kB          build/static/js/locales-ar_SA-messages.59d11438.chunk.js
+  319.94 kB          build/static/js/locales-ja_JP-messages.5bc92ee7.chunk.js
+  308.53 kB          build/static/js/locales-ko_KR-messages.f7e39a49.chunk.js
+  302.41 kB          build/static/js/locales-hu_HU-messages.c0cf7ded.chunk.js
+  298.22 kB          build/static/js/locales-zh_CN-messages.3750f585.chunk.js
+  296.04 kB          build/static/js/locales-vi_VN-messages.052cff00.chunk.js
+  295.6 kB           build/static/js/locales-yo_NG-messages.b75c70ad.chunk.js
+  291.05 kB          build/static/js/locales-zh_TW-messages.a06f6683.chunk.js
+  290.67 kB          build/static/js/locales-sk_SK-messages.7b6cef2b.chunk.js
+  290.24 kB          build/static/js/locales-cs_CZ-messages.ab016258.chunk.js
+  289.38 kB          build/static/js/locales-lt_LT-messages.0fcd0e85.chunk.js
+  289.06 kB          build/static/js/locales-pl_PL-messages.c5a78fbc.chunk.js
+  287.93 kB          build/static/js/locales-tr_TR-messages.5753e774.chunk.js
+  287.68 kB          build/static/js/locales-de_DE-messages.d970aa5e.chunk.js
+  280.96 kB          build/static/js/locales-fi_FI-messages.feccfc52.chunk.js
+  280.55 kB          build/static/js/locales-sq_AL-messages.486f9622.chunk.js
+  279.38 kB          build/static/js/locales-es_ES-messages.cfa491e7.chunk.js
+  278.92 kB          build/static/js/locales-fr_FR-messages.17373929.chunk.js
+  278.69 kB          build/static/js/locales-sr_CS-messages.985dde56.chunk.js
+  278.67 kB          build/static/js/locales-sl_SI-messages.f26963f9.chunk.js
+  276.4 kB           build/static/js/locales-pt_BR-messages.3552213c.chunk.js
+  275.02 kB          build/static/js/1909.8e4a878f.chunk.js
+  274.62 kB          build/static/js/locales-ca_ES-messages.93c86d75.chunk.js
+  274.34 kB          build/static/js/locales-nl_NL-messages.3f8ddbe4.chunk.js
+  273.28 kB          build/static/js/locales-it_IT-messages.375b7d03.chunk.js
+  272.4 kB           build/static/js/locales-sv_SE-messages.50083e4e.chunk.js
+  270.99 kB          build/static/js/locales-fil_PH-messages.64562d8e.chunk.js
+  270.1 kB           build/static/js/locales-pt_PT-messages.cc382125.chunk.js
+  269.14 kB          build/static/js/locales-no_NO-messages.09b80cd9.chunk.js
+  268.01 kB          build/static/js/locales-da_DK-messages.7f7a0296.chunk.js
+  267 kB             build/static/js/locales-eo_UY-messages.227a0b49.chunk.js
+  262.82 kB          build/static/js/locales-id_ID-messages.3d0c0281.chunk.js
+  249.21 kB          build/static/js/locales-ta_IN-messages.c7359755.chunk.js
+  194.97 kB          build/static/js/locales-uz_UZ-messages.899455ef.chunk.js
+  194.27 kB          build/static/js/extension-locales-el_GR-extension-messages.466236c5.chunk.js
+  191.26 kB          build/static/js/locales-he_IL-messages.1cdecd97.chunk.js
+  188.08 kB          build/static/js/locales-ka_GE-messages.21546229.chunk.js
+  185.05 kB          build/static/js/extension-locales-ru_RU-extension-messages.a28dd2e8.chunk.js
+  184.83 kB          build/static/js/extension-locales-uk_UA-extension-messages.4e2531a3.chunk.js
+  184.52 kB          build/static/js/main.76b89f28.js
+  184.03 kB          build/static/js/locales-az_AZ-messages.eaf980c1.chunk.js
+  183.95 kB          build/static/js/locales-bg_BG-messages.0facf299.chunk.js
+  181.8 kB           build/static/js/locales-ro_RO-messages.1f5c88bc.chunk.js
+  180.24 kB          build/static/js/locales-bn_BD-messages.af508eb1.chunk.js
+  179.04 kB          build/static/js/extension-locales-sr_SP-extension-messages.007d68a9.chunk.js
+  177.65 kB          build/static/js/locales-af_ZA-messages.150af7c0.chunk.js
+  177.58 kB          build/static/js/extension-locales-hi_IN-extension-messages.a6d7a2a4.chunk.js
+  177.04 kB          build/static/js/locales-ms_MY-messages.f1a20641.chunk.js
+  176.83 kB          build/static/js/locales-ur_PK-messages.addbc9b5.chunk.js
+  176.14 kB          build/static/js/locales-mr_IN-messages.ec5c5a66.chunk.js
+  175.08 kB          build/static/js/locales-km_KH-messages.2271b23f.chunk.js
+  174.99 kB          build/static/js/locales-my_MM-messages.a3d1383b.chunk.js
+  174.79 kB          build/static/js/locales-ha_HG-messages.5f053cb9.chunk.js
+  174.69 kB          build/static/js/locales-ig_NG-messages.b1fe03f3.chunk.js
+  174.57 kB          build/static/js/locales-br_FR-messages.0a420627.chunk.js
+  174.56 kB          build/static/js/locales-lv_LV-messages.06795150.chunk.js
+  174.45 kB          build/static/js/locales-sw_KE-messages.550d0b07.chunk.js
+  173.73 kB          build/static/js/extension-locales-fa_IR-extension-messages.de7ef657.chunk.js
+  170.25 kB          build/static/js/extension-locales-ar_SA-extension-messages.07bcf27d.chunk.js
+  168.77 kB          build/static/js/extension-locales-th_TH-extension-messages.705e2aee.chunk.js
+  165.47 kB          build/static/js/extension-locales-si_LK-extension-messages.13d2613a.chunk.js
+  164.95 kB          build/static/js/locales-pseudo_LOCALE-messages.4c4961ad.chunk.js
+  160.03 kB          build/static/js/extension-locales-ja_JP-extension-messages.9df76e7c.chunk.js
+  155.7 kB           build/Resource3DPreview.worker.8d451255ea361ff40a97.worker.js
+  154.74 kB          build/static/js/extension-locales-hu_HU-extension-messages.94cf78dc.chunk.js
+  154.35 kB          build/static/js/extension-locales-ko_KR-extension-messages.d08fdb6b.chunk.js
+  149.21 kB          build/static/js/extension-locales-zh_CN-extension-messages.336f9eea.chunk.js
+  149.14 kB          build/static/js/extension-locales-lt_LT-extension-messages.898b16f8.chunk.js
+  148.93 kB          build/static/js/extension-locales-vi_VN-extension-messages.3a50236b.chunk.js
+  147.56 kB          build/static/js/extension-locales-cs_CZ-extension-messages.a98e7cbc.chunk.js
+  147.32 kB          build/static/js/extension-locales-pl_PL-extension-messages.c7f39daf.chunk.js
+  146.87 kB          build/static/js/extension-locales-yo_NG-extension-messages.9725c7e7.chunk.js
+  146.28 kB          build/static/js/extension-locales-tr_TR-extension-messages.ec75cc2d.chunk.js
+  145.9 kB           build/static/js/extension-locales-sk_SK-extension-messages.5d9e4f4f.chunk.js
+  145.63 kB          build/static/js/extension-locales-de_DE-extension-messages.908a2fbf.chunk.js
+  144.67 kB          build/static/js/extension-locales-zh_TW-extension-messages.4c472f98.chunk.js
+  144.14 kB          build/static/js/extension-locales-fi_FI-extension-messages.234992a8.chunk.js
+  142.07 kB          build/static/js/extension-locales-sq_AL-extension-messages.045d936d.chunk.js
+  141.76 kB          build/static/js/extension-locales-sl_SI-extension-messages.96999503.chunk.js
+  141.01 kB          build/static/js/extension-locales-fr_FR-extension-messages.8be588f2.chunk.js
+  140.48 kB          build/static/js/extension-locales-ca_ES-extension-messages.c2d6edd5.chunk.js
+  139.58 kB          build/static/js/extension-locales-sr_CS-extension-messages.690bb6c5.chunk.js
+  139.53 kB          build/static/js/extension-locales-es_ES-extension-messages.a5188506.chunk.js
+  139.25 kB          build/static/js/extension-locales-nl_NL-extension-messages.4ac949b0.chunk.js
+  138.53 kB          build/static/js/extension-locales-pt_BR-extension-messages.a453c535.chunk.js
+  138.19 kB          build/static/js/extension-locales-it_IT-extension-messages.18770f54.chunk.js
+  137.4 kB           build/static/js/extension-locales-sv_SE-extension-messages.8170ed8e.chunk.js
+  137.34 kB          build/static/js/extension-locales-fil_PH-extension-messages.dfef6fe2.chunk.js
+  137.29 kB          build/static/js/extension-locales-no_NO-extension-messages.2445528c.chunk.js
+  137.26 kB          build/static/js/extension-locales-pt_PT-extension-messages.f48de775.chunk.js
+  136.27 kB          build/static/media/draco_decoder.fffcf5b6e1ab33aa0894.js
+  135.88 kB          build/static/js/extension-locales-da_DK-extension-messages.d393d9da.chunk.js
+  135.07 kB          build/static/js/extension-locales-eo_UY-extension-messages.ffb7cb6f.chunk.js
+  131.91 kB          build/static/js/extension-locales-id_ID-extension-messages.dc99fddc.chunk.js
+  114.12 kB          build/static/js/local-app.4b716efa.chunk.js
+  90.96 kB           build/static/js/extension-locales-br_FR-extension-messages.6839bfb4.chunk.js
+  90.95 kB           build/static/js/extension-locales-lv_LV-extension-messages.e6ac021a.chunk.js
+  90.94 kB           build/static/js/extension-locales-az_AZ-extension-messages.bcc0aaf6.chunk.js
+  90.9 kB            build/static/js/extension-locales-he_IL-extension-messages.3736f319.chunk.js
+  90.89 kB           build/static/js/extension-locales-en-extension-messages.06aa5536.chunk.js
+  90.89 kB           build/static/js/extension-locales-ro_RO-extension-messages.e174331e.chunk.js
+  90.88 kB           build/static/js/extension-locales-ka_GE-extension-messages.1ff7fa6b.chunk.js
+  90.85 kB           build/static/js/extension-locales-bn_BD-extension-messages.3ed24296.chunk.js
+  90.82 kB           build/static/js/extension-locales-mr_IN-extension-messages.465f0bf2.chunk.js
+  90.82 kB           build/static/js/extension-locales-sw_KE-extension-messages.326f7a48.chunk.js
+  90.82 kB           build/static/js/extension-locales-ur_PK-extension-messages.403c6340.chunk.js
+  90.79 kB           build/static/js/extension-locales-af_ZA-extension-messages.1a54211b.chunk.js
+  90.79 kB           build/static/js/extension-locales-bg_BG-extension-messages.b55b8bca.chunk.js
+  90.79 kB           build/static/js/extension-locales-ha_HG-extension-messages.2b120995.chunk.js
+  90.79 kB           build/static/js/extension-locales-uz_UZ-extension-messages.3a9b2663.chunk.js
+  90.79 kB           build/static/js/extension-locales-ms_MY-extension-messages.6f00d244.chunk.js
+  90.77 kB           build/static/js/extension-locales-ig_NG-extension-messages.a3fa36f4.chunk.js
+  90.77 kB           build/static/js/extension-locales-km_KH-extension-messages.403f5963.chunk.js
+  90.77 kB           build/static/js/extension-locales-my_MM-extension-messages.18862c9c.chunk.js
+  81.38 kB           build/static/js/locales-en-messages.aa4dd60e.chunk.js
+  37.32 kB           build/static/css/react-monaco-editor.b2243aa4.chunk.css
+  21.68 kB           build/static/js/browser-app.60b2fb12.chunk.js
+  20.95 kB           build/static/css/2472.e21f2d81.chunk.css
+  11.32 kB (+134 B)  build/static/media/draco_wasm_wrapper.32411aeda4682d683777.js
+  11.19 kB           build/static/media/draco_wasm_wrapper.88fe410aa6dcfa598aa5.js
+  10.72 kB           build/static/css/main.9c91e937.css
+  7.8 kB             build/static/js/1454.316ae098.chunk.js
+  6.56 kB            build/static/js/1095.9b5e120c.chunk.js
+  6.44 kB            build/static/js/2654.087f9ab8.chunk.js
+  6.12 kB            build/static/js/491.e0ed345b.chunk.js
+  5.64 kB            build/static/js/1121.44730aa9.chunk.js
+  5.17 kB            build/static/js/3449.a641b4a8.chunk.js
+  4.89 kB            build/static/js/6134.300f097e.chunk.js
+  4.47 kB            build/static/js/484.4b99d99d.chunk.js
+  4.36 kB            build/static/js/977.57ace916.chunk.js
+  4.1 kB             build/static/js/4306.73fd767c.chunk.js
+  2.95 kB            build/static/js/891.8dd1e53a.chunk.js
+  2.78 kB            build/static/js/6881.7b3773b1.chunk.js
+  2.47 kB            build/static/js/5108.632700e1.chunk.js
+  2.41 kB            build/static/js/1424.d61a7b36.chunk.js
+  2.13 kB            build/static/js/3787.22ec8a7c.chunk.js
+  2.1 kB             build/static/js/9372.f7c01728.chunk.js
+  2.08 kB            build/static/js/5606.b75bbabf.chunk.js
+  2.07 kB            build/static/js/285.ccdd7cf1.chunk.js
+  2.07 kB            build/static/js/9037.efdf7f4e.chunk.js
+  2.07 kB            build/static/js/4314.c4306b7d.chunk.js
+  1.99 kB            build/static/js/3056.e383ff03.chunk.js
+  1.95 kB            build/static/js/6809.c3154fdc.chunk.js
+  1.79 kB            build/static/js/5100.d01a86fe.chunk.js
+  1.79 kB            build/static/js/9125.086fb1ce.chunk.js
+  1.78 kB            build/static/js/2287.4803bd94.chunk.js
+  1.76 kB            build/static/js/3378.3613924e.chunk.js
+  1.71 kB            build/static/js/669.99ed5461.chunk.js
+  1.68 kB            build/static/js/5855.77309efc.chunk.js
+  1.52 kB            build/static/js/4093.bd8d90f4.chunk.js
+  1.44 kB            build/static/js/7377.f5d95018.chunk.js
+  1.41 kB            build/static/js/6966.10bfdc90.chunk.js
+  1.41 kB            build/static/js/6721.9881902a.chunk.js
+  1.4 kB             build/static/js/445.b9e45b27.chunk.js
+  1.38 kB            build/static/js/488.3e20d4bc.chunk.js
+  1.36 kB            build/static/js/2066.b7640931.chunk.js
+  1.34 kB            build/static/js/2914.9628b6de.chunk.js
+  1.33 kB            build/static/js/691.d7db1889.chunk.js
+  1.3 kB             build/static/js/9326.7465345a.chunk.js
+  1.25 kB            build/static/js/9914.e1981abf.chunk.js
+  1.22 kB            build/static/js/812.ec76731e.chunk.js
+  1.2 kB             build/static/js/2480.d7cd3628.chunk.js
+  1.2 kB             build/static/js/4194.a844cc93.chunk.js
+  1.18 kB            build/static/js/8959.08397efa.chunk.js
+  1.11 kB            build/static/js/3834.c713f8bf.chunk.js
+  1.09 kB            build/static/js/6450.3a8d425a.chunk.js
+  955 B              build/static/js/7196.e229a8f0.chunk.js
+  894 B              build/static/js/5551.9f847a0a.chunk.js
+  858 B              build/static/js/2869.18730a5a.chunk.js
+  850 B              build/static/js/5000.f2c73362.chunk.js
+  742 B              build/static/js/4505.4a322f16.chunk.js
+  673 B              build/BackgroundSerializer.worker.b1e4396f66ce1ff341f2.worker.js
+  653 B              build/static/js/5788.8b2f3dde.chunk.js
+  564 B              build/static/js/2121.28b8d312.chunk.js
+  554 B              build/static/js/5577.7f46e886.chunk.js
+  492 B              build/checkImageBitmap.worker.dd02d88e8b2b59bce36b.worker.js
+  470 B              build/loadImageBitmap.worker.ab0956b603f69397c319.worker.js
+  357 B              build/static/js/8364.c4eee236.chunk.js
+  172 B              build/static/js/extension-locales-pseudo_LOCALE-extension-messages.39190847.chunk.js
+
+The bundle size is significantly larger than recommended.
+Consider reducing it with code splitting: https://goo.gl/9VhYWB
+You can also analyze the project dependencies: https://goo.gl/LeUzfb
+
+The project was built assuming it is hosted at ./.
+You can control this with the homepage field in your package.json.
+
+The build folder is ready to be deployed.
+
+Find out more about deployment here:
+
+  https://cra.link/deployment
+
+✅ Build folder content looks complete.
